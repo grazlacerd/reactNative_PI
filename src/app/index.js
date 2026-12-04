@@ -1,63 +1,100 @@
-import { colors } from "../constants/colors"
-import Button from "../components/button.js"
-import { View, Text, StyleSheet, Image } from "react-native"
-import { useRouter } from "expo-router"
-import ScreenContainer from "../components/screenContainer.js"
+//funciona como o app, aqui roda a tela de login e cadastro
 
-//tela de boas vindas
-// rota '/'
-export default function WelcomeScreen(){
+import { View, Text, StyleSheet, Pressable, StatusBar } from "react-native"
+import { useRouter } from "expo-router"
+import { cores } from "../const/colors.js"
+
+export default function WelcomeScreen() {
     const router = useRouter()
 
-    return(
-        <ScreenContainer centered>
-        <View style={styles.hero}>
-            <Image
-            source={require('../../assets/images/house-solid.png')}
-            style={styles.logo}
-            accessibilityLabel="Logo do app"
-            />
-            <Text style={styles.title}>Bem-vindo(a)!</Text>
-            <Text style={styles.subtitle}>Crie sua conta ou entre para acessar o app</Text>
+    return (
+        <View style={estilos.tela}>
+            <StatusBar barStyle="light-content" backgroundColor={cores.lilasFundo} />
 
-            {/* encaminhando o user para a tela de cadastro */}
-            <Button
-            title="Começar"
-            onPress={() => router.push('/cadastro')}
-            />
-            {/* encaminhando o user para a tela de login */}
-            <Button
-            title="Já tem uma conta? Entrar"
-            variant="link"
-            onPress={() => router.push('/login')}
-            />
+            <View style={estilos.topoLilas} />
+
+            <View style={estilos.areaBranca}>
+                <View style={estilos.cabecalhoMarca}>
+                    <Text style={estilos.nomeMarca}>D’lirios</Text>
+                    <Text style={estilos.subtituloMarca}>Acervo de livros para vestibulares.</Text>
+                </View>
+
+                <Text style={estilos.saudacao}>Bem-vindo(a)</Text>
+
+                <View style={estilos.grupoBotoes}>
+                    <Pressable
+                        onPress={() => router.push('/login')}
+                        style={({ pressed }) => [estilos.botao, pressed && { opacity: 0.7 }]}
+                    >
+                        <Text style={estilos.textoBotao}>Entrar</Text>
+                    </Pressable>
+
+                    <Pressable
+                        onPress={() => router.push('/cadastro')}
+                        style={({ pressed }) => [estilos.botao, pressed && { opacity: 0.7 }]}
+                    >
+                        <Text style={estilos.textoBotao}>Cadastrar</Text>
+                    </Pressable>
+                </View>
+            </View>
         </View>
-        </ScreenContainer>
     )
 }
 
-const styles = StyleSheet.create({
-  hero: {
-    alignItems:'center',
-
-  },
-  title: {
-    color: colors.text,
-    fontSize: 32,
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-  subtitle: {
-    color: colors.textSecondary,
-    fontSize: 16,
-    textAlign: 'center',
-    marginTop: 8,
-    marginBottom: 32,
-  },
-  logo: {
-    width: 160,
-    height: 160,
-    marginBottom: 28
-  }
+const estilos = StyleSheet.create({
+    tela: {
+        flex: 1,
+        backgroundColor: cores.lilasFundo,
+    },
+    topoLilas: {
+        height: '26%',
+    },
+    areaBranca: {
+        flex: 1,
+        backgroundColor: cores.fundoCartao,
+        borderTopLeftRadius: 110,
+        paddingHorizontal: 28,
+        paddingTop: 56,
+        paddingBottom: 60,
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    cabecalhoMarca: {
+        alignItems: 'center',
+    },
+    nomeMarca: {
+        color: cores.marca,
+        fontSize: 27,
+        fontFamily: 'serif',
+    },
+    subtituloMarca: {
+        color: cores.subtituloMarca,
+        fontSize: 11,
+        fontFamily: 'serif',
+        marginTop: 4,
+    },
+    saudacao: {
+        color: cores.titulo,
+        fontSize: 45,
+        fontFamily: 'serif',
+        textAlign: 'center',
+    },
+    grupoBotoes: {
+        flexDirection: 'row',
+        width: '100%',
+        justifyContent: 'space-between',
+        gap: 16,
+    },
+    botao: {
+        flex: 1,
+        backgroundColor: cores.primaria,
+        borderRadius: 16,
+        paddingVertical: 16,
+        alignItems: 'center',
+    },
+    textoBotao: {
+        color: cores.textoClaro,
+        fontSize: 16,
+        fontFamily: 'serif',
+    },
 })
- 
