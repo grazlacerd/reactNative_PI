@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "ap",
-    "slug": "ap",
+    "name": "projeto Integrador",
+    "slug": "projeto-integrador",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +22,8 @@
     },
     "scheme":"logincadastro",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-status-bar"
     ]
   }
 }
