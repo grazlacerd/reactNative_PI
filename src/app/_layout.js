@@ -1,20 +1,17 @@
-//_ significa que é um molde onde contem todas as rotas
-
+//gereciador de navegação 
 import { Stack } from "expo-router"
-import { StatusBar } from "react-native"
-import { colors } from "../constants/colors"
+import { cores } from "../const/colors.js"
 
-//molde de navegação
-export default function RootLayout(){
-    return(
-        <>
-        <StatusBar style='light'/>
+export default function RootLayout() {
+    return (
+        //permite que você saia da tela inicial (index.js), vá para o login.js ou cadastro.js usando router.push() e consiga voltar para a tela anterior
         <Stack
-        screenOptions={{
-            headerShown: false,
-            contentStyle: {backgroundColor: colors.background}
-        }}
+            screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: cores.fundo }
+            }}
         />
-        </>
     )
 }
+
+//headerShown: false serve para tirar a barra branca com o nome do arquivo
