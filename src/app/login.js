@@ -1,10 +1,10 @@
-import Input from "../components/input.js";
-import Button from "../components/button.js";
-import { colors } from "../constants/colors.js";
-import { useState } from "react";
-import { Text, StyleSheet, View, Alert } from "react-native";
-import {useRouter} from "expo-router"
+import { useState } from "react"
+import { Text, StyleSheet, View, Alert } from "react-native"
+import { useRouter } from "expo-router"
+import Input from "../components/input.js"
+import Button from "../components/button.js"
 import ScreenContainer from "../components/screenContainer.js"
+import { cores } from "../const/colors.js"
 
 export default function LoginScreen() {
     const router = useRouter()
@@ -12,46 +12,100 @@ export default function LoginScreen() {
     const [senha, setSenha] = useState('')
 
     function handleLogin() {
-        if (!email.trim() || !senha) {
-
-            Alert.alert('Atenção', 'Preencha o email e a senha')
+        //se algum dos dados não forem preenchidos, aciona o alert
+        if (!email.trim() || !senha.trim()) {
+            Alert.alert('Atenção', 'Preencha o e-mail e a senha')
             return
         }
-        Alert.alert('Bem vindo!', `Login feito com ${email}`, { text: "OK", onPress: onGoToLogin })
+        Alert.alert('Bem-vindo!', `Login feito com ${email}`)
+    }
+
+    function handleForgotPassword() {
+        //alert decorativo de recuperação de senha
+        Alert.alert('Recuperação de senha', 'Enviaremos um link para o seu e-mail.')
     }
 
     return (
-        <ScreenContainer>
-            <Text style={styles.title}>Entrar</Text>
-            <View style={styles.card}>
+        <ScreenContainer centered>
+            <View style={estilos.cabecalho}>
+                <Text style={estilos.titulo}>Que bom ter você{'\n'}de volta.</Text>
+                <Text style={estilos.subtitulo}>Entre na sua conta e continue de onde parou</Text>
+            </View>
+
+            <View style={estilos.formulario}>
                 <Input
-                    label='E-mail'
+                    label="E-mail"
+                    placeholder="Seu e-mail"
                     value={email}
                     onChangeText={setEmail}
-                    keyboardType='email-address' //só recebe email com @
-                    autoCapitalize='none' //sempre inicia com minuscula
+                    keyboardType="email-address" //só recebe email com @
+                    autoCapitalize="none"
                 />
+
                 <Input
-                    label='Senha'
+                    label="Senha"
+                    placeholder="Sua senha"
+                    ehSenha={true}
                     value={senha}
                     onChangeText={setSenha}
-                    secureTextEntry
                 />
+
                 <Button
-                    title='Entrar'
+                    title="Esqueci minha senha"
+                    variante="linkDireita"
+                    onPress={handleForgotPassword}
+                />
+
+                <Button
+                    title="Entrar"
+                    mostrarSeta={true}
                     onPress={handleLogin}
                 />
             </View>
-            <Button
-                title="Não tem conta? Cadastra-se"
-                variant="link"
-                onPress={() => router.replace('/cadastro')}
-            />
+
+            <View style={estilos.rodape}>
+                <Text style={estilos.textoRodape}>Ainda não tem uma conta?</Text>
+                <Button
+                    title="Criar conta"
+                    variante="link"
+                    onPress={() => router.replace('/cadastro')}
+                />
+            </View>
         </ScreenContainer>
     )
 }
 
-const styles = StyleSheet.create({
-    title: { color: colors.text, fontSize: 30, fontWeight: 'bold', marginBottom: 24 },
-    card: { backgroundColor: colors.cardBackground, borderRadius: 12, padding: 16 },
+const estilos = StyleSheet.create({
+    cabecalho: {
+        alignItems: 'center',
+        marginBottom: 28,
+    },
+    titulo: {
+        color: cores.titulo,
+        fontSize: 32,
+        fontFamily: 'serif',
+        textAlign: 'center',
+        lineHeight: 38,
+        fontWeight: "bold",
+    },
+    subtitulo: {
+        color: cores.textoSecundario,
+        fontSize: 13,
+        fontFamily: 'serif',
+        textAlign: 'center',
+        marginTop: 10,
+    },
+    formulario: {
+        width: '100%',
+        marginBottom: 32,
+    },
+    rodape: {
+        alignItems: 'center',
+    },
+    textoRodape: {
+        color: cores.textoSecundario,
+        fontSize: 14,
+        fontFamily: 'serif',
+        marginBottom: 4,
+    },
 })
