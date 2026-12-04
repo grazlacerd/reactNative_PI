@@ -1,0 +1,19 @@
+View: é usado como div
+
+Text: h1, h2, h3, p (tags de texto)
+
+Pressable: transforma qualquer elemento clicável
+
+Variant: reaproveitar o mesmo componente de botão com aparências diferentes, sem precisar criar três arquivos separados
+
+-------------------------------------
+app.json
+
+"name": "projeto Integrador"
+é o nome de exibição 
+
+"slug": "projeto-integrador"
+identificador de url
+
+"scheme":"logincadastro"
+protocolo de abertura direta = logincadastro://
