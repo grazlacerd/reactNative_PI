@@ -44,7 +44,7 @@ export default function CadastroScreen({ onGoToLogin }) {
             {etapa === 1 ? (
                 <>
                     <View style={estilos.cabecalho}>
-                        <Text style={estilos.titulo}>Você está indo muito{'\n'}bem.</Text>
+                        <Text style={estilos.titulo}>Você está indo muito bem.</Text>
                         <Text style={estilos.subtitulo}>Seus dados estão seguros conosco.</Text>
                     </View>
 
@@ -92,7 +92,7 @@ export default function CadastroScreen({ onGoToLogin }) {
             ) : (
                 <>
                     <View style={estilos.cabecalho}>
-                        <Text style={estilos.titulo}>Só precisamos de{'\n'}mais alguns detalhes.</Text>
+                        <Text style={estilos.titulo}>Só precisamos de }mais alguns detalhes.</Text>
                         <Text style={estilos.subtitulo}>Detalhes da sua instituição.</Text>
                     </View>
 
