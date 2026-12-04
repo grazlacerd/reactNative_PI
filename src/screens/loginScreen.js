@@ -23,7 +23,7 @@ export default function LoginScreen({ onGoToCadastro }) {
     return (
         <View style={estilos.container}>
             <View style={estilos.cabecalho}>
-                <Text style={estilos.titulo}>Que bom ter você{'\n'}de volta.</Text>
+                <Text style={estilos.titulo}>Que bom ter você de volta.</Text>
                 <Text style={estilos.subtitulo}>Entre na sua conta e continue de onde parou</Text>
             </View>
 
